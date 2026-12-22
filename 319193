@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101020">
+<title>AINA & TONTOLO — Sekolin'i RANTO</title>
+<style>
+:root{
+ --bg:#101020;--panel:#1b1930;--panel2:#25213e;
+ --gold:#e8c47c;--text:#f5f0e9;--muted:#b6afc5;
+ --line:#39334f;--purple:#a48be7;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Georgia,serif;line-height:1.85}
+header{position:sticky;top:0;z-index:9;background:#141329f5;
+border-bottom:1px solid var(--line);padding:12px 16px;
+display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:Arial,sans-serif;color:var(--gold);
+font-size:18px;font-weight:bold}
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:var(--muted)}
+nav{display:flex;gap:7px;overflow:auto;padding:10px;
+background:var(--bg);border-bottom:1px solid var(--line)}
+button{font-family:Arial,sans-serif;border:0;border-radius:10px;
+padding:10px 14px;background:var(--gold);color:#171323;
+font-weight:bold;cursor:pointer}
+nav button{white-space:nowrap;background:var(--panel2);color:var(--text)}
+nav button.active{background:var(--gold);color:#171323}
+select{background:var(--panel2);color:white;padding:8px;border:1px solid var(--line);border-radius:8px}
+main{max-width:900px;margin:auto;padding:18px 13px 65px}
+.hidden{display:none!important}
+.hero{padding:27px 20px;border-radius:18px;
+background:linear-gradient(140deg,#39274f,#17162e 75%);
+border:1px solid #59436d;margin-bottom:20px}
+.hero h1{font-family:Arial,sans-serif;color:var(--gold);line-height:1.3}
+.eyebrow{font: bold 10px Arial;color:var(--gold);letter-spacing:2px}
+.card,.book{background:var(--panel);border:1px solid var(--line);
+border-radius:15px;padding:17px;margin-bottom:12px}
+.card h3,.book h2,.book h3{color:var(--gold)}
+.card p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:11px}
+.book{padding:22px}
+.book h2{font-size:25px;line-height:1.4}
+.book h3{font-size:19px;margin-top:30px}
+.book p{margin:13px 0;text-align:justify}
+.book li{margin:10px 0}
+.quote{background:#2a2440;border-left:4px solid var(--gold);
+padding:15px;margin:22px 0;border-radius:8px}
+.chapter{color:var(--purple);font:12px Arial;letter-spacing:2px}
+.small{font:12px Arial;color:var(--muted)}
+a{color:var(--gold)}
+textarea{width:100%;min-height:110px;background:var(--panel2);
+border:1px solid var(--line);color:white;padding:12px;border-radius:9px}
+.progress{height:8px;background:#39334c;border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:var(--gold);width:0}
+.lessonbtn{width:100%;text-align:left;background:transparent;color:var(--text);
+padding:0;font-size:15px}
+.lessonbtn span{color:var(--gold);font-size:23px;margin-right:8px}
+footer{text-align:center;color:var(--muted);padding:25px;font:12px Arial}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">✦ AINA & TONTOLO
+ <small>SEKOLY ARA-PANAHY</small></div>
+ <select id="lang" onchange="languageChange()">
+  <option value="mg">Malagasy</option>
+  <option value="fr">Français</option>
+ </select>
+</header>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)">Accueil</button>
+ <button onclick="showPage('library',this)">Boky sy lesona</button>
+ <button onclick="showPage('practice',this)">Fampiharana</button>
+ <button onclick="showPage('about',this)">Momba anay</button>
+</nav>
+
+<main>
+<section id="home">
+ <div class="hero">
+  <div class="eyebrow">FANABEAZANA · FAHALALANA · FAHATSIAROVAN-TENA</div>
+  <h1>Ny dia mankany amin'ny fahalalana ny tena sy izao tontolo izao</h1>
+  <p>
+  Tongasoa eto amin'ny AINA & TONTOLO. Eto ianao dia handalina
+  tsikelikely ireo fampianarana ara-panahy, filozofika ary
+  metaphysika izay nodinihin'ny olombelona nandritra ny taonjato maro.
+  </p>
+  <p><b>Mpampianatra: RANTO</b></p>
+  <button onclick="showPage('library',document.querySelectorAll('nav button')[1])">
+  Hiditra amin'ny boky →
+  </button>
+ </div>
+ <div class="card">
+  <h3>Fandrosoan'ny fianarana</h3>
+  <div class="progress"><div id="bar"></div></div>
+  <p id="progressText">0 toko vita</p>
+ </div>
+ <h2 style="color:var(--gold)">Ny zavatra hianaranao</h2>
+ <div class="grid">
+  <div class="card">🧘 <h3>Méditation</h3><p>Ny saina sy ny fahatsiarovan-tena.</p></div>
+  <div class="card">🌙 <h3>Rêves lucides</h3><p>Ny nofy sy ny fahatsiarovan-tena mandritra ny torimaso.</p></div>
+  <div class="card">🌈 <h3>Chakras</h3><p>Fandalinana ireo ivon-kery ao amin'ny fampianarana yoga.</p></div>
+  <div class="card">✨ <h3>Métaphysique</h3><p>Ny fisiana, ny zava-misy ary ny fanontaniana lalina.</p></div>
+ </div>
+</section>
+
+<section id="library" class="hidden">
+ <h2 style="color:var(--gold)">📚 Tranombokin'ny fahalalana</h2>
+ <p>Safidio ny toko iray. Vakio miadana, diniho ary ampiharo izay lesona azonao.</p>
+ <div id="chapters"></div>
+</section>
+
+<section id="reader" class="hidden">
+ <button onclick="showPage('library',document.querySelectorAll('nav button')[1])">← Hiverina amin'ny boky</button>
+ <article class="book" id="bookContent"></article>
+ <button id="doneBtn" onclick="markDone()">✓ Mariho fa voavaky</button>
+ <h3 style="color:var(--gold)">Naoty sy fandinihana manokana</h3>
+ <textarea id="notes" placeholder="Soraty eto ny zavatra nianaranao, ny fanontanianao ary ny hevitrao..."></textarea>
+ <button onclick="saveNote()">Tehirizo ny naoty</button>
+</section>
+
+<section id="practice" class="hidden">
+ <h2 style="color:var(--gold)">Fampiharana isan'andro</h2>
+ <div class="book">
+  <h3>Fandinihana ny fofonaina</h3>
+  <p>Mipetraha tsara. Jereo fotsiny ny fofonaina miditra sy mivoaka.
+  Rehefa tonga ny eritreritra dia fantaro fa tonga izy, ary avereno
+  moramora amin'ny fofonaina ny sainao.</p>
+  <p>Atombohy amin'ny dimy minitra. Tsy mila manery tena ianao.</p>
+  <button onclick="alert('Atombohy amin’ny toerana milamina ary araho moramora ny fofonainao.')">Hanomboka</button>
+ </div>
+ <div class="book">
+  <h3>Diary de rêves</h3>
+  <p>Rehefa mifoha ianao dia soraty izay tadidinao momba ny nofinao.
+  Mariho ny toerana, ny olona, ny fihetseham-po ary ireo zavatra niverimberina.</p>
+ </div>
+</section>
+
+<section id="about" class="hidden">
+ <div class="hero">
+  <h1>AINA & TONTOLO</h1>
+  <p>Sehatra fianarana sy fandinihana momba ny fiainana,
+  ny saina, ny filozofia ary ny fampianarana ara-panahy.</p>
+ </div>
+ <div class="book">
+  <h2>RANTO no mampianatra</h2>
+  <p>Réalisateur: Rantoniaina Menjanahary</p>
+  <p>Ny tanjon'ity sekoly ity dia ny hanolotra fahalalana amin'ny
+  fomba milamina, mazava, voalamina ary azo dinihina.</p>
+ </div>
+</section>
+</main>
+
+<footer>AINA & TONTOLO · RANTO · 2026</footer>
+
+<script>
+const chapters=[
+{
+title:"Toko 1 — Fampidirana ny spiritualité",
+icon:"✨",
+content:`
+<div class="chapter">BOKY VOALOHANY · TOKO 1</div>
+<h2>Fampidirana ny spiritualité: Ny fikarohana ny hevitra sy ny fahalalana</h2>
+<h3>1. Inona no atao hoe spiritualité?</h3>
+<p>Ny spiritualité dia teny ampiasaina hilazana ny fikarohana lalina ataon'ny olona momba ny hevitr'aina, ny fifandraisany amin'ny tenany, amin'ny hafa, amin'ny natiora ary amin'izay heveriny ho zava-masina na zava-dehibe mihoatra ny fiainana andavanandro. Tsy voatery hitovy amin'ny fivavahana foana ny spiritualité. Misy olona mahita ny lafiny ara-panahy amin'ny alalan'ny fivavahana, misy amin'ny filozofia, misy amin'ny fandinihan-tena, ary misy amin'ny fifandraisana amin'ny natiora.</p>
+<p>Rehefa mandinika spiritualité isika dia tsy midika izany fa tokony hino zavatra rehetra rentsika. Ny tena fianarana dia ahitana fanontaniana, fikarohana, fampitahana fomba fijery ary fandinihana ny traikefa manokana. Tokony ho hain'ny mpianatra ny manavaka ny finoana, ny lovantsofina, ny hevitra filozofika ary ny zavatra voamarina ara-tsiansa.</p>
+<h3>2. Spiritualité sy religion: inona no maha samy hafa azy?</h3>
+<p>Ny religion dia matetika manana fampianarana, fombafomba, vondrom-piarahamonina, tantara ary rafitra finoana. Ny spiritualité kosa dia mety ho lalana manokana tadiavin'ny olona hahatakarana ny fiainany sy ny fifandraisany amin'ny zava-misy. Mety hiara-misy ireo: olona iray afaka manaraka fivavahana sady manao fandinihan-tena lalina. Misy koa olona tsy manaraka fivavahana manokana nefa liana amin'ny filozofia sy ny fivoarana ara-panahy.</p>
+<h3>3. Ny antony itadiavan'ny olona fahalalana ara-panahy</h3>
+<p>Misy olona mitady valiny momba ny fahafatesana, ny fiandohan'ny fiainana, ny fijaliana, ny fitiavana, ny fahatsiarovan-tena ary ny tanjon'ny fiainana. Misy koa mitady fomba hifehezana ny fihetseham-po, hahafantarana ny tenany ary hanatsarana ny fifandraisany amin'ny hafa. Tsy mitovy ny valiny omen'ny kolontsaina sy ny filozofia samihafa.</p>
+<h3>4. Fomba fianarana tsara</h3>
+<ul><li>Vakio amin'ny loharano samihafa ny lohahevitra iray.</li><li>Fantaro ny tantara sy ny kolontsaina niavian'ny fampianarana.</li><li>Aza afangaro ny zavatra inoana sy ny zavatra voaporofo.</li><li>Manontania raha misy fanazavana hafa.</li><li>Aza avela hisy fampianarana hanery anao handao fitsaboana na hanimba ny fiarovana anao.</li></ul>
+<div class="quote">Lesona avy amin'i RANTO: Ny fahalalana lalina dia tsy avy amin'ny finoana jamba, fa avy amin'ny fianarana, fandinihana ary fahavononana hametraka fanontaniana.</div>
+<h3>5. Fanontaniana handinihana</h3>
+<p>Inona no mahatonga anao liana amin'ny spiritualité? Inona no fanontaniana lehibe tianao ho fantatra? Inona no maha samy hafa ny zavatra tsapanao sy ny fanazavana omenao an'izany?</p>`
+},
+{
+title:"Toko 2 — Méditation sy ny saina",
+icon:"🧘",
+content:`
+<div class="chapter">BOKY FAHAROA · TOKO 2</div>
+<h2>Méditation: Fampiofanana ny saina sy ny fahatsiarovan-tena</h2>
+<h3>1. Famaritana</h3>
+<p>Ny méditation dia fomba fanazaran-tena ara-tsaina izay mampianatra ny olona hitodika amin'ny zavatra iainany amin'izao fotoana izao. Mety hifantoka amin'ny fofonaina, feo, fihetseham-po, sary an-tsaina na teny iray ny olona. Tsy tanjona ny hanery ny saina tsy hieritreritra, fa ny hahatsikaritra ny zava-mitranga ao an-tsaina nefa tsy ho voatarik'izany avy hatrany.</p>
+<h3>2. Ny saina sy ny eritreritra</h3>
+<p>Miasa tsy tapaka ny saina: mahatsiaro zavatra taloha, mieritreritra ny ho avy, mandamina asa ary mamaly ny zava-mitranga. Rehefa mipetraka mangina isika dia mety ho vao mainka tsikaritra ireo eritreritra ireo. Tsy midika izany fa tsy mahay méditation ianao. Ny fahatsikaritana fa variana ny saina dia ampahany amin'ny fanazaran-tena.</p>
+<h3>3. Méditation mifantoka amin'ny fofonaina</h3>
+<p>Mipetraha amin'ny toerana mahazo aina. Avelao ho ara-dalàna ny fofonainao. Tsapao ny rivotra miditra sy mivoaka. Mety ho tsapanao eo amin'ny orona, tratra na kibo izany. Rehefa tonga ny eritreritra dia lazao ao an-tsaina hoe “eritreritra”, ary avereno amin'ny fofonaina ny fifantohana.</p>
+<h3>4. Méditation de pleine conscience</h3>
+<p>Ny pleine conscience dia fomba fijery izay mampianatra ny olona hahatsikaritra ny traikefa ankehitriny: ny feo, ny fihetseham-po, ny fofona, ny fihetsiky ny vatana ary ny eritreritra. Tsy voatery hanova avy hatrany izay tsapanao ianao. Mianara mijery azy amin'ny fahalianana sy tsy mitsara.</p>
+<h3>5. Fomba fanombohana</h3>
+<ul><li>Misafidiana toerana tsy dia misy fanelingelenana.</li><li>Atombohy amin'ny dimy minitra.</li><li>Aza terena ny fofonaina.</li><li>Raha variana ianao dia avereno moramora ny sainao.</li><li>Farano amin'ny fijerena ny vatana sy ny manodidina.</li></ul>
+<h3>6. Fahadisoana mahazatra</h3>
+<p>Ny olona sasany mieritreritra fa tokony hahita hazavana na hahatsapa zavatra miavaka foana rehefa manao méditation. Tsy izany no fepetra hahombiazana. Ny traikefa dia mety ho tsotra, indraindray mahafinaritra, indraindray tsy dia mahazo aina. Aza mamorona fanantenana tafahoatra.</p>
+<div class="quote">RANTO: Ny tanjona dia tsy ny handositra ny fiainana, fa ny hahay hiatrika azy amin'ny saina mazava kokoa.</div>
+<h3>7. Fanazaran-tena</h3>
+<p>Mandritra ny dimy minitra, araho ny fofonainao. Rehefa tapitra dia soraty: inona no tsapanao? Inona no zavatra nanelingelina anao? Inona no nianaranao momba ny sainao?</p>`
+},
+{
+title:"Toko 3 — Rêves lucides",
+icon:"🌙",
+content:`
+<div class="chapter">BOKY FAHATELO · TOKO 3</div>
+<h2>Rêves lucides: Ny fahatsiarovan-tena ao anatin'ny nofy</h2>
+<h3>1. Inona ny nofy?</h3>
+<p>Ny nofy dia traikefa ara-tsaina miseho mandritra ny torimaso. Mety ahitana sary, feo, olona, toerana, fihetseham-po ary tantara. Indraindray dia mifandray amin'ny zavatra niainantsika izy, indraindray kosa toa tsy misy ifandraisany amin'ny fiainana andavanandro.</p>
+<h3>2. Inona ny rêve lucide?</h3>
+<p>Ny rêve lucide dia nofy izay ahafantaran'ny olona fa manonofy izy raha mbola ao anatin'ilay nofy. Misy olona afaka mandray fanapahan-kevitra ao anatin'izany, saingy tsy mitovy ny haavon'ny fifehezana. Ny fahafantarana fa manonofy dia tsy midika fa afaka mifehy ny zavatra rehetra ao anaty nofy.</p>
+<h3>3. Ny diary de rêves</h3>
+<p>Rehefa mifoha ianao dia makà fotoana kely hahatsiarovana ny nofy. Soraty ny zavatra hitanao, ny toerana, ny olona ary ny fihetseham-po. Raha tsy tadidinao dia soraty fotsiny hoe tsy tadidy. Rehefa mandeha ny fotoana dia mety hahatsikaritra lohahevitra na sary miverimberina ianao.</p>
+<h3>4. Reality check</h3>
+<p>Ny reality check dia fanazaran-tena ampiasain'ny olona sasany mba hanamafisana ny fahazarana manontany tena raha manonofy izy na mifoha. Jereo ny manodidina, diniho ny zava-misy ary anontanio ny tenanao hoe ahoana no ahafantaranao fa tena mifoha ianao. Tsy antoka hahazoana rêve lucide izany.</p>
+<h3>5. Torimaso sy fahasalamana</h3>
+<p>Ny torimaso ampy no zava-dehibe indrindra. Aza minia manapaka torimaso, mampiasa fanafody tsy notendren'ny mpitsabo, na manao fanazaran-tena mahatonga anao ho reraka be. Raha miteraka tebiteby na fahatapahan-torimaso ilay fikarohana dia ajanony.</p>
+<div class="quote">RANTO: Ny nofy dia traikefa mendrika dinihina, saingy mila mahay manavaka ny traikefa sy ny fanazavana ataontsika momba azy.</div>`
+},
+{
+title:"Toko 4 — Voyage astral",
+icon:"🌌",
+content:`
+<div class="chapter">BOKY FAHAEFATRA · TOKO 4</div>
+<h2>Voyage astral: Fampianarana sy fomba fijery samihafa</h2>
+<h3>1. Famaritana</h3>
+<p>Ny voyage astral na projection astrale dia hevitra hita amin'ny fampianarana esoterika sasany. Lazain'ireo fampianarana ireo fa afaka mahatsapa ny olona hoe misaraka amin'ny vatany ara-nofo ny fahatsiarovany ary mandeha any amin'ny tontolo hafa. Misy olona mitantara fahatsapana mitsingevana, mahita ny tenany avy any ivelany, na mahatsapa fa mandeha any amin'ny toerana hafa.</p>
+<h3>2. Ny tantaran'ny hevitra</h3>
+<p>Ny hevitra momba ny vatana tsy ara-nofo sy ny dia ataon'ny fanahy dia hita amin'ny kolontsaina sy rafitra finoana maro. Tsy mitovy anefa ny hevitr'izy ireo. Tokony hojerena amin'ny tantara sy ny tontolo niavian'ny fampianarana tsirairay izany, fa tsy afangaro ho fampianarana iray mitovy.</p>
+<h3>3. Ny traikefa rehefa manakaiky ny torimaso</h3>
+<p>Rehefa manakaiky ny torimaso dia mety hisy sary an-tsaina mazava, feo toa re, fihetseham-po mitsingevana na fiovana amin'ny fahatsapana ny vatana. Misy traikefa toy izany miseho amin'ny dingana eo anelanelan'ny fifohazana sy ny torimaso. Tsy ampy anefa ny fahatsapana iray hanaporofoana fa tena niala tamin'ny vatana ny olona.</p>
+<h3>4. Fomba fijery ara-tsiansa</h3>
+<p>Ny fikarohana momba ny atidoha sy ny torimaso dia mandinika ny fahatsapana hoe mivoaka ny vatana amin'ny alalan'ny fiasan'ny fahatsiarovan-tena, ny fahatsapana toerana ary ny toe-patoriana. Tsy misy porofo ara-tsiansa matanjaka manamarina fa afaka miala amin'ny vatana ara-batana ny fahatsiarovan-tena ka mandeha any amin'ny toerana lavitra.</p>
+<h3>5. Fandinihana azo antoka</h3>
+<p>Raha liana amin'ny lohahevitra ianao dia afaka mianatra ny tantarany, mamaky ny fijerin'ny sekoly ara-panahy samihafa ary manoratra ny zavatra tsapanao. Aza manery tena tsy hatory, aza mampiasa zavatra mampidi-doza ary aza manao fanandramana mety hanimba ny fahasalamana.</p>
+<div class="quote">RANTO: Ny fahalianana dia tsara, fa ny fahamalinana no miaro ny mpikaroka.</div>`
+},
+{
+title:"Toko 5 — Karma sy ny antony ary vokany",
+icon:"🪷",
+content:`
+<div class="chapter">BOKY FAHA-5 · TOKO 5</div>
+<h2>Karma: Ny fihetsika, ny fikasana ary ny vokany</h2>
+<h3>1. Fiavian'ny teny</h3>
+<p>Ny karma dia teny avy amin'ny Sanskrit izay mifandray amin'ny asa na fihetsika. Ao amin'ny fampianarana ara-panahy Indiana, indrindra ny Hinduism sy Buddhism, dia manana heviny lalina kokoa noho ny hoe valisoa na sazy tsotra izy.</p>
+<h3>2. Karma ao amin'ny Hinduism</h3>
+<p>Ao amin'ny sekoly Hindu samihafa dia mifandray amin'ny fihetsika, ny fikasana, ny adidy ary ny vokany ny karma. Mety hifandray amin'ny samsara, izany hoe ny fihodinan'ny fahaterahana sy fahafatesana, ny fampianarana momba azy. Tsy mitovy tanteraka ny fanazavana omen'ny sekoly Hindu rehetra.</p>
+<h3>3. Karma ao amin'ny Buddhism</h3>
+<p>Ao amin'ny Buddhism dia manan-danja ny fikasana ao ambadiky ny fihetsika. Ny asa atao amim-pahatsiarovan-tena sy ny toe-tsaina ao ambadik'izany dia dinihina rehefa miresaka karma. Tsy tokony hafangaro amin'ny valifaty avy hatrany na sazy avy amin'ny hery miafina izany.</p>
+<h3>4. Karma sy ny fiainana andavanandro</h3>
+<p>Na tsy miditra amin'ny finoana momba ny fahaterahana indray aza isika, dia azo dinihina ny vokatra ateraky ny fihetsika. Ny fahazarana tsara dia mety hanampy amin'ny fananganana fifandraisana tsara. Ny lainga miverimberina dia mety hanimba fitokisana. Ny tsy fandraisana andraikitra dia mety hiteraka olana vaovao.</p>
+<h3>5. Aza mampiasa karma hanamelohana olona</h3>
+<p>Tsy tokony hilazana amin'ny olona mijaly fa mendrika ny fijaliany izy noho ny karma. Misy antony maro mahatonga ny aretina, ny loza ary ny fahasahiranana. Ny fangorahana sy ny fanampiana no tokony ho valin-tenintsika amin'ny fijalian'ny hafa.</p>
+<div class="quote">RANTO: Tsy voatery ho fantatsika ny antony rehetra mahatonga ny zavatra iray. Fa afaka misafidy ny fihetsika tsara kokoa isika manomboka anio.</div>`
+},
+{
+title:"Toko 6 — Réincarnation sy samsara",
+icon:"♾️",
+content:`
+<div class="chapter">BOKY FAHA-6 · TOKO 6</div>
+<h2>Réincarnation: Ny hevitra momba ny fahaterahana indray</h2>
+<h3>1. Famaritana</h3>
+<p>Ny réincarnation dia finoana milaza fa mety hisy endrika fisiana na fahaterahana hafa aorian'ny fahafatesan'ny vatana. Misy rafitra ara-panahy milaza fa miverina ao amin'ny fiainana vaovao ny fanahy. Tsy mitovy anefa ny fomba fanazavan'ny fomban-drazana rehetra izany.</p>
+<h3>2. Samsara</h3>
+<p>Ny samsara dia teny ampiasaina amin'ny fomban-drazana Indiana hilazana ny fihodinan'ny fahaterahana, ny fiainana, ny fahafatesana ary ny fahaterahana indray. Ao amin'ny fampianarana sasany dia mifandray amin'ny karma izy io.</p>
+<h3>3. Moksha sy Nirvana</h3>
+<p>Ao amin'ny Hinduism, ny moksha dia mifandray amin'ny fanafahana amin'ny samsara. Ao amin'ny Buddhism, ny nirvana dia mifandray amin'ny famaranana ny firaiketam-po sy ny tsy fahalalana izay mampitohy ny fijaliana. Tsy tokony hatao hoe zavatra mitovy tanteraka ireo teny ireo.</p>
+<h3>4. Fomba fijery samihafa</h3>
+<p>Misy olona mino ny réincarnation, misy tsy mino, ary misy mbola tsy manana hevitra raikitra. Tsy voaporofo ara-tsiansa amin'ny fomba eken'ny siansa ankehitriny ny fisian'ny réincarnation. Noho izany dia diniho ho foto-kevitra ara-pivavahana sy filozofika izy.</p>
+<div class="quote">RANTO: Na inona na inona inoantsika momba ny fiainana aorian'ny fahafatesana, ny fiainana ankehitriny dia mendrika hokarakaraina.</div>`
+},
+{
+title:"Toko 7 — Connaissance de soi",
+icon:"🪞",
+content:`
+<div class="chapter">BOKY FAHA-7 · TOKO 7</div>
+<h2>Connaissance de soi: Ny fahafantarana ny tena</h2>
+<h3>1. Inona no dikan'ny fahafantarana ny tena?</h3>
+<p>Ny connaissance de soi dia dingana ianarantsika mamantatra ny toetrantsika, ny fihetseham-pontsika, ny soatoavintsika, ny fahazarantsika, ny tanjatsika ary ny fahalementsika. Tsy midika izany fa mahafantatra ny zavatra rehetra momba ny tena isika. Fa midika kosa hoe vonona handinika sy hianatra hatrany.</p>
+<h3>2. Ny fihetseham-po</h3>
+<p>Ny fihetseham-po dia ampahany amin'ny fiainana. Ny hatezerana, tahotra, hafaliana, alahelo ary fahadisoam-panantenana dia mety hilaza zavatra momba ny toe-javatra iainantsika. Tsy voatery hanaraka ny fihetseham-po rehetra anefa isika. Afaka mijanona, mamantatra azy ary misafidy valiny mety kokoa.</p>
+<h3>3. Ny finoana sy ny eritreritra</h3>
+<p>Misy hevitra raisintsika ho marina satria efa renesintsika hatramin'ny fahazazana. Ny fandinihan-tena dia manampy antsika hanontany hoe: avy aiza io finoana io? Mbola manampy ahy ve izy? Misy porofo ve? Misy fomba fijery hafa ve?</p>
+<h3>4. Fanazaran-tena isan'andro</h3>
+<ul><li>Inona no zavatra nahafaly ahy androany?</li><li>Inona no nahasosotra ahy?</li><li>Ahoana no namaliako izany?</li><li>Inona no azoko hatsaraina rahampitso?</li></ul>
+<div class="quote">RANTO: Ny olona mahafantatra ny tenany dia mahay mandray andraikitra amin'ny safidiny.</div>`
+},
+{
+title:"Toko 8 — Métaphysique",
+icon:"🔮",
+content:`
+<div class="chapter">BOKY FAHA-8 · TOKO 8</div>
+<h2>Métaphysique: Ny fisiana sy ny zava-misy</h2>
+<h3>1. Inona ny métaphysique?</h3>
+<p>Ny métaphysique dia sampana amin'ny filozofia mandinika fanontaniana fototra momba ny fisiana sy ny zava-misy. Anisan'ny lohahevitra dinihiny ny fotoana, ny antony, ny maha-izy ny zavatra, ny fahatsiarovan-tena, ny fahafahana misafidy ary ny fifandraisan'ny saina sy ny vatana.</p>
+<h3>2. Ny fisiana</h3>
+<p>Rehefa manontany isika hoe “Inona no atao hoe misy?” dia tsy fanontaniana tsotra momba ny zavatra hita maso fotsiny no dinihintsika. Mety hanontany koa isika hoe ahoana no ahafantarantsika fa misy zavatra iray, ary inona no maha samy hafa ny zavatra tena misy sy ny zavatra eritreretintsika.</p>
+<h3>3. Ny fotoana</h3>
+<p>Ny fotoana dia azo dinihina amin'ny lafiny siantifika sy filozofika. Ny siansa dia mandinika ny fandrefesana sy ny fifandraisan'ny fotoana amin'ny zava-miseho ara-batana. Ny filozofia kosa manontany raha tena misy amin'ny fomba iray ny lasa sy ny ho avy, ary ahoana no ifandraisan'izany amin'ny traikefantsika ankehitriny.</p>
+<h3>4. Ny fahatsiarovan-tena</h3>
+<p>Ny fahatsiarovan-tena dia iray amin'ireo olana lehibe dinihina amin'ny filozofia sy ny siansa. Ahoana no ahatsapan'ny olona ny tenany? Ahoana no ifandraisan'ny traikefa ao an-tsaina amin'ny fiasan'ny atidoha? Mbola misy fanontaniana maro dinihina amin'ity sehatra ity.</p>
+<h3>5. Fomba fisainana</h3>
+<p>Rehefa mandinika hevitra metafizika dia zava-dehibe ny famaritana mazava ny teny, ny fananganana tohan-kevitra ary ny fijerena izay mety ho fanoherana. Tsy ampy ny filazana hoe “marina izany satria tsapako”. Ny traikefa manokana dia azo dinihina, saingy tsy mitovy amin'ny porofo manamarina filazana momba ny tontolo ivelany.</p>
+<div class="quote">RANTO: Ny fanontaniana tsara dia mety ho dingana voalohany mankany amin'ny fahalalana lalina.</div>`
+},
+{
+title:"Toko 9 — Ny chakras fito",
+icon:"🌈",
+content:`
+<div class="chapter">BOKY FAHA-9 · TOKO LEHIBE</div>
+<h2>Ny chakras fito: Fandalinana lalina ny rafitra ara-panahy</h2>
+<h3>1. Inona no atao hoe chakra?</h3>
+<p>Ny teny hoe chakra dia avy amin'ny Sanskrit ary midika hoe kodiarana na faribolana. Ao amin'ny fampianarana yoga sy tantra sasany, ny chakras dia ivon-toerana ara-panahy na angovo ao amin'ny rafitra antsoina hoe vatana subtil. Tsy tokony hafangaro amin'ny taova hita amin'ny anatomia izy ireo. Rafitra ara-panahy sy an'ohatra no resahina eto, ary samy hafa ny fanazavana arakaraka ny sekoly sy ny lovantsofina.</p>
+<p>Ny rafitra malaza ankehitriny dia miresaka chakras fito lehibe manomboka eo amin'ny fototry ny hazondamosina ka hatrany amin'ny tampon-doha. Ny chakra tsirairay dia ampifandraisina amin'ny loko, marika, hevitra ary lafiny amin'ny fiainan'ny olona. Tsy mitovy tanteraka amin'ny rafitra rehetra anefa ireo antsipiriany ireo.</p>
+<h3>2. Muladhara — Chakra fototra</h3>
+<p><b>Toerana an'ohatra:</b> Fototry ny hazondamosina na faritra ambany indrindra amin'ny vatana.</p>
+<p><b>Loko ampifandraisina aminy:</b> Mena.</p>
+<p><b>Singa amin'ny rafitra maoderina malaza:</b> Tany.</p>
+<p><b>Hevitra lehibe:</b> Fiarovana, fahamarinan-toerana, fahavelomana, fototra ary fahatsapana hoe manana toerana eto amin'izao tontolo izao.</p>
+<p>Ny Muladhara dia matetika aseho ho fototry ny rafitra chakras. Ny heviny an'ohatra dia mifandray amin'ny filàna fototra: toerana azo antoka, sakafo, fialofana, fahazarana milamina ary fahatsapana fa afaka miatrika ny fiainana isika. Rehefa mandinika azy ny olona dia afaka manontany tena hoe: mahatsapa filaminana ve aho? Manao ahoana ny fifandraisako amin'ny vatako sy ny tontolo iainako? Misy zavatra fototra tokony hokarakaraina ve?</p>
+<p>Ao amin'ny fampiharana ara-panahy maoderina dia misy olona mampifandray azy amin'ny tahotra sy ny tsy fandriampahalemana. Tsy midika anefa izany fa aretina iray na olana ara-pitsaboana ny “chakra voasakana”. Fomba fiteny an'ohatra ao anatin'ny rafitra ara-panahy izany.</p>
+<p><b>Fandinihana:</b> Mipetraha tsara, tsapao ny tongotrao mifandray amin'ny tany, ary diniho ny zavatra manampy anao hahatsapa filaminana. Afaka manoratra zavatra telo manome fitoniana anao ianao.</p>
+<h3>3. Svadhisthana — Chakra sakrala</h3>
+<p><b>Toerana an'ohatra:</b> Faritra ambany amin'ny kibo.</p>
+<p><b>Loko:</b> Volomboasary.</p>
+<p><b>Singa amin'ny rafitra maoderina:</b> Rano.</p>
+<p><b>Hevitra lehibe:</b> Fihetseham-po, famoronana, fahafinaretana, fifandraisana ary fahaizana miova.</p>
+<p>Ny Svadhisthana dia ampifandraisina amin'ny fivezivezen'ny fihetseham-po sy ny famoronana. Ny rano no marika ampiasaina amin'ny rafitra sasany satria miova endrika sy mikoriana izy. Amin'ny fandinihana an'ohatra dia manasa antsika hijery ny fomba iatrehantsika ny fihetseham-po sy ny fifandraisana izy.</p>
+<p>Ny famoronana dia tsy voatery ho zavakanto ihany. Mety ho fomba famahana olana, fanamboarana zavatra, fanoratana, mozika na fahaizana mahita hevitra vaovao. Ny fahaizana mamantatra ny fihetseham-po sy mametraka fetra salama amin'ny fifandraisana dia azo dinihina amin'ity lohahevitra ity.</p>
+<p><b>Fanontaniana:</b> Afaka milaza ny fihetseham-poko ve aho? Mahay mametraka fetra ve aho? Inona no zavatra tiako foronina na hianarana?</p>
+<p><b>Fampiharana:</b> Manorata na manaova sary mandritra ny folo minitra. Aza mitsara ny vokatra; ny tanjona dia ny hampivelatra ny fahalalahana mamorona.</p>
+<h3>4. Manipura — Chakra solaire</h3>
+<p><b>Toerana an'ohatra:</b> Faritra ambony amin'ny kibo, manodidina ny plexus solaire.</p>
+<p><b>Loko:</b> Mavo.</p>
+<p><b>Singa amin'ny rafitra maoderina:</b> Afo.</p>
+<p><b>Hevitra lehibe:</b> Sitrapo, fahatokisan-tena, andraikitra, finiavana ary fahaizana mandray fanapahan-kevitra.</p>
+<p>Ny Manipura dia matetika ampifandraisina amin'ny afo satria ny afo dia mariky ny hafanana, ny hery ary ny fiovana. Amin'ny hevitra an'ohatra dia manasa antsika handinika ny fomba ampiasantsika ny herintsika sy ny finiavantsika izy. Mahay mamita asa ve isika? Mahay miteny hoe tsia rehefa ilaina? Mahay mandray andraikitra rehefa diso?</p>
+<p>Ny fahatokisan-tena salama dia tsy midika hoe mihevitra tena ho ambony noho ny hafa. Midika kosa hoe mahafantatra ny fahaizantsika, manaiky ny fetra ary vonona hianatra. Ny finiavana koa tsy tokony hitarika amin'ny fanerena ny tena na ny hafa.</p>
+<p><b>Fampiharana:</b> Misafidiana tanjona kely iray azo tanterahina androany. Zarao ho dingana tsotra izy ary tanteraho amim-paharetana.</p>
+<h3>5. Anahata — Chakra fo</h3>
+<p><b>Toerana an'ohatra:</b> Afovoan-tratra.</p>
+<p><b>Loko:</b> Maitso; indraindray misy loko mavokely ampifandraisina aminy.</p>
+<p><b>Singa amin'ny rafitra maoderina:</b> Rivotra.</p>
+<p><b>Hevitra lehibe:</b> Fitiavana, fangorahana, famelan-keloka, fifandraisana ary fifandanjana.</p>
+<p>Ny Anahata dia mifandray amin'ny fo amin'ny hevitra an'ohatra. Tsy ny fitiavana ara-pitiavana ihany no resahina, fa ny fahaizana mikarakara tena, manaja ny hafa, mihaino ary maneho fangorahana. Ny fifandraisana salama dia mitaky fitiavana sy fetra mazava miaraka.</p>
+<p>Ny famelan-keloka dia tsy midika hoe manaiky ny fanararaotana na miverina amin'ny toerana tsy azo antoka. Afaka mamela heloka ny olona iray nefa mbola mitazona elanelana sy miaro tena. Ny fangorahana koa tsy midika hoe manaiky ny zavatra rehetra.</p>
+<p><b>Fandinihana:</b> Eritrereto olona iray tianao sy olona iray sarotra aminao ny mifandray aminy. Inona no azonao atao mba hitondrana azy amim-panajana nefa tsy manadino ny fiarovana sy ny fetra ilainao?</p>
+<h3>6. Vishuddha — Chakra tenda</h3>
+<p><b>Toerana an'ohatra:</b> Faritra amin'ny tenda.</p>
+<p><b>Loko:</b> Manga.</p>
+<p><b>Singa amin'ny rafitra maoderina:</b> Etera na habakabaka.</p>
+<p><b>Hevitra lehibe:</b> Fifandraisana, fahamarinana, fanehoan-kevitra, fihainoana ary fahaizana milaza ny hevitra.</p>
+<p>Ny Vishuddha dia ampifandraisina amin'ny feo sy ny fifandraisana. Ny fifandraisana tsara dia tsy ny fitenenana ihany, fa ny fihainoana koa. Mety hahay hiteny tsara ny olona iray nefa tsy mahay mihaino. Mety ho sarotra koa ny milaza ny tena hevitra noho ny tahotra ny fitsarana.</p>
+<p>Ny fanehoana fahamarinana dia mila fahamalinana. Tsy midika hoe miteny izay rehetra ao an-tsaina tsy misy fiheverana ny hafa izany. Ny teny tsara dia mazava, marina, mifanaraka amin'ny zava-misy ary manaja ny olona iresahana.</p>
+<p><b>Fampiharana:</b> Manorata zavatra iray tianao hambara amin'ny olona iray. Diniho raha mazava, marina ary manaja ilay fomba fiteny.</p>
+<h3>7. Ajna — Chakra maso fahatelo</h3>
+<p><b>Toerana an'ohatra:</b> Faritra eo anelanelan'ny volomaso.</p>
+<p><b>Loko:</b> Indigo na manga lalina.</p>
+<p><b>Hevitra lehibe:</b> Fahitana an'ohatra, fahiratan-tsaina, fandinihana, saina ary intuition.</p>
+<p>Ny Ajna dia matetika antsoina hoe third eye na maso fahatelo. Ao amin'ny fampianarana ara-panahy maoderina dia ampifandraisina amin'ny intuition sy ny fahafahana mahita ny hevitra ao ambadiky ny zavatra. Tsy tokony horaisina ho toy ny taova ara-batana miafina na porofon'ny fahaizana mahita ny ho avy izany.</p>
+<p>Ny intuition dia fahatsapana na fanombanana miseho haingana. Indraindray izy io dia mifototra amin'ny traikefa sy famantarana efa hitan'ny atidoha, nefa tsy voatery ho marina foana. Noho izany dia tsara ny mampitaha ny fahatsapana amin'ny porofo sy ny fandinihana.</p>
+<p><b>Fampiharana:</b> Rehefa misy fanapahan-kevitra lehibe dia soraty ny fahatsapanao voalohany, avy eo soraty ny porofo sy ny antony manohana na manohitra izany. Ampitahao izy roa.</p>
+<h3>8. Sahasrara — Chakra satroboninahitra</h3>
+<p><b>Toerana an'ohatra:</b> Tampon-doha.</p>
+<p><b>Loko:</b> Volomparasy na fotsy.</p>
+<p><b>Hevitra lehibe:</b> Fahendrena, fahatsiarovan-tena ambony, fifandraisana amin'ny zava-masina ary fahatakarana ny maha-zava-dehibe ny fiainana.</p>
+<p>Ny Sahasrara dia aseho amin'ny fampianarana maoderina sasany ho chakra ambony indrindra amin'ny rafitra fito. Ampifandraisina amin'ny fahatsapana firaisana amin'ny zava-drehetra, ny fahendrena ary ny fikarohana ny hevitra lalina momba ny fiainana izy. Samy hafa anefa ny fomba fanazavan'ny sekoly ara-panahy ny heviny.</p>
+<p>Ny fandinihana azy dia mety hitarika amin'ny fanontaniana toy izao: Inona no zavatra heveriko ho masina na tena manan-danja? Ahoana no ifandraisako amin'ny olona sy ny tontolo iainana? Inona no dikan'ny fahendrena amiko?</p>
+<p><b>Fampiharana:</b> Makà fotoana hanginana sy handinihana zavatra iray lehibe eo amin'ny fiainanao. Aza mitady traikefa mahagaga; mifantoha amin'ny fanontaniana sy ny fahatakarana.</p>
+<h3>9. Fintina momba ny chakras fito</h3>
+<ul>
+<li><b>Muladhara:</b> fototra sy filaminana.</li>
+<li><b>Svadhisthana:</b> fihetseham-po sy famoronana.</li>
+<li><b>Manipura:</b> finiavana sy andraikitra.</li>
+<li><b>Anahata:</b> fitiavana sy fangorahana.</li>
+<li><b>Vishuddha:</b> fifandraisana sy fanehoan-kevitra.</li>
+<li><b>Ajna:</b> fandinihana sy fahiratan-tsaina.</li>
+<li><b>Sahasrara:</b> fahendrena sy hevitra ara-panahy.</li>
+</ul>
+<h3>10. Zava-dehibe tokony ho fantatra</h3>
+<p>Ny chakras dia ampahany amin'ny rafitra ara-panahy sy an'ohatra hita amin'ny lovantsofina sasany. Tsy voaporofo ara-tsiansa fa misy chakras azo refesina ara-batana ao amin'ny vatana. Ny fampiharana mifandray aminy dia azo dinihina ho fomba fandinihan-tena sy ara-panahy, fa tsy tokony hanolo fitsaboana ara-pahasalamana.</p>
+<div class="quote">RANTO: Ny tena tanjon'ny fandalinana chakras dia ny hahafantarana ny heviny ao anatin'ny lovantsofina sy ny fampiasana ny fandinihan-tena hanatsarana ny fiainana.</div>`
+},
+{
+title:"Toko 10 — Traditions spirituelles",
+icon:"🌍",
+content:`
+<div class="chapter">BOKY FAHA-10 · TOKO 10</div>
+<h2>Fomban-drazana ara-panahy maneran-tany</h2>
+<h3>1. Hinduism</h3>
+<p>Ny Hinduism dia fitambaran'ny fomban-drazana ara-pivavahana sy filozofika avy any India. Ahitana hevitra momba ny dharma, karma, samsara, moksha, yoga ary ny fifandraisan'ny olona amin'ny zava-misy lehibe kokoa. Tsy manana endrika tokana izy fa ahitana sekoly, fomba fivavahana ary fomba fandinihana maro.</p>
+<h3>2. Buddhism</h3>
+<p>Ny Buddhism dia mifantoka amin'ny fahatakarana ny fijaliana sy ny lalana mankany amin'ny fanafahana. Anisan'ny fampianarana fototra ny Four Noble Truths sy ny Noble Eightfold Path. Ny mindfulness, ny fitondran-tena ary ny fahendrena dia manana toerana lehibe amin'ny fomba fanao Buddhist.</p>
+<h3>3. Taoism</h3>
+<p>Ny Taoism dia fomban-drazana sinoa izay mandinika ny Tao, teny azo adika amin'ny hoe lalana. Misy hevitra momba ny fiainana mifanaraka amin'ny natiora, ny fahatsorana ary ny fifandanjana. Ny yin sy yang dia marika maneho lafiny mifameno sy mifandray ao amin'ny zava-misy.</p>
+<h3>4. Sufism</h3>
+<p>Ny Sufism dia fomba ara-panahy hita ao anatin'ny tontolon'ny Islam. Mifantoka amin'ny fanadiovana ny fo, ny fahatsiarovana an'Andriamanitra, ny fitiavana ara-panahy ary ny fifehezana ny tena. Samy hafa ny sekoly sy ny fomba amam-panao ao aminy.</p>
+<h3>5. Fianarana amim-panajana</h3>
+<p>Rehefa mianatra fomban-drazana iray dia tokony hojerena ny tantara, ny teny ampiasainy ary ny fomba fijerin'ny olona manaraka azy. Tsy tsara ny maka hevitra iray avy amin'ny kolontsaina iray ka manome azy dikany tsy mifanaraka amin'ny niaviany.</p>
+<div class="quote">RANTO: Ny fahalalana ny fomban-drazana samihafa dia mampivelatra ny fomba fijerintsika, ary mampianatra antsika hanaja ny fahasamihafana.</div>`
+}
+];
+
+let current=null;
+let completed=JSON.parse(localStorage.getItem("ainaDone")||"[]");
+
+function showPage(id,button){
+ document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ window.scrollTo(0,0);
+ updateProgress();
+}
+function renderChapters(){
+ let box=document.getElementById("chapters");
+ box.innerHTML=chapters.map((c,i)=>`
+ <div class="card">
+ <button class="lessonbtn" onclick="openChapter(${i})">
+ <span>${c.icon}</span>${c.title}
+ </button>
+ <p>${completed.includes(i)?"✓ Efa voavaky":"Toko ao amin'ny boky"}</p>
+ </div>`).join("");
+}
+function openChapter(i){
+ current=i;
+ document.getElementById("bookContent").innerHTML=chapters[i].content+
+ `<p class="small">AINA & TONTOLO · RANTO NO MAMPANATRA</p>`;
+ document.getElementById("notes").value=localStorage.getItem("ainaNote"+i)||"";
+ document.getElementById("doneBtn").innerText=completed.includes(i)?"✓ Efa voavaky":"✓ Mariho fa voavaky";
+ showPage("reader",null);
+}
+function markDone(){
+ if(current===null)return;
+ if(!completed.includes(current))completed.push(current);
+ localStorage.setItem("ainaDone",JSON.stringify(completed));
+ document.getElementById("doneBtn").innerText="✓ Efa voavaky";
+ renderChapters();updateProgress();
+}
+function saveNote(){
+ if(current===null)return;
+ localStorage.setItem("ainaNote"+current,document.getElementById("notes").value);
+ alert("Voatahiry ny naoty.");
+}
+function updateProgress(){
+ let p=Math.round(completed.length/chapters.length*100);
+ document.getElementById("bar").style.width=p+"%";
+ document.getElementById("progressText").innerText=completed.length+" / "+chapters.length+" toko vita ("+p+"%)";
+}
+function languageChange(){
+ if(document.getElementById("lang").value==="fr"){
+ alert("La traduction française complète sera ajoutée dans une prochaine version. Les chapitres actuels sont en malgache.");
+ document.getElementById("lang").value="mg";
+ }
+}
+renderChapters();
+updateProgress();
+</script>
+</body>
+</html>
